@@ -1,0 +1,24 @@
+#:schema ../../node_modules/wrangler/config-schema.json
+name = "rpc-service"
+main = "src/index.ts"
+compatibility_date = "2025-03-28"
+compatibility_flags = ["nodejs_compat"]
+
+# Deploy to production by default
+workers_dev = false
+
+# Routes - this will be accessible at rpc.yourdomain.com or similar
+# You'll need to configure this in Cloudflare dashboard or add routes here
+# routes = [
+#   { pattern = "rpc.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+[observability]
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+
+# Environment variables (optional - can also be set in Cloudflare dashboard)
+# [env.production]
+# vars = { HELIUS_RPC_URL = "your-rpc-url-here" }

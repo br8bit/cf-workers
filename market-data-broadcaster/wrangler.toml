@@ -1,0 +1,23 @@
+#:schema ../../node_modules/wrangler/config-schema.json
+name = "market-data-broadcaster"
+main = "src/index.ts"
+compatibility_date = "2025-03-28"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Durable Object configuration
+[[durable_objects.bindings]]
+name = "MARKET_DATA_BROADCASTER"
+class_name = "MarketDataBroadcaster"
+script_name = "market-data-broadcaster"
+
+# Migration to create the Durable Object class
+[[migrations]]
+tag = "v1"
+new_classes = ["MarketDataBroadcaster"]
+
+[observability]
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
